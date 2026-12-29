@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="VARA SDET" />
-  <title>VARA SDET Enterprise Hub — Real-Time Q&A & Java Coding</title>
+  <title>VARA SDET Enterprise Hub</title>
   <style>
     :root[data-theme="dark"] {
       --bg: #0b1120; --surface: #131c31; --surface-2: #1e293b; --border: #334155;
@@ -19,7 +19,7 @@
       --accent: #b45309; --success: #047857; --danger: #be123c; --code-bg: #0f172a;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 50px; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 50px; }
     *:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
     .container { max-width: 960px; margin: 0 auto; padding: 14px; }
@@ -34,7 +34,7 @@
 
     button, select, input, textarea { font-size: 14px; border-radius: 10px; }
     .btn {
-      min-height: 44px; padding: 8px 14px; border: 1px solid var(--border);
+      min-height: 42px; padding: 8px 14px; border: 1px solid var(--border);
       background: var(--surface-2); color: var(--text); font-weight: 700; cursor: pointer;
     }
     .btn-primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
@@ -44,12 +44,10 @@
 
     .mode-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .mode-btn {
-      min-height: 48px; background: var(--surface); border: 2px solid var(--border);
+      min-height: 46px; background: var(--surface); border: 2px solid var(--border);
       color: var(--text-muted); font-weight: 800; font-size: 15px; cursor: pointer;
     }
-    .mode-btn[aria-selected="true"] {
-      border-color: var(--primary); color: var(--primary); background: var(--surface-2);
-    }
+    .mode-btn[aria-selected="true"] { border-color: var(--primary); color: var(--primary); background: var(--surface-2); }
 
     .search-group { margin-bottom: 14px; }
     .search-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
@@ -120,56 +118,56 @@
     <header>
       <div class="brand">
         <h1>VARA SDET ENTERPRISE HUB</h1>
-        <p>Real-Time Scenario Notebook & Java Coding Vault • Varaprasad Chintala</p>
+        <p>Real-Time Scenario Notebook &amp; Java Coding Vault • Varaprasad Chintala</p>
       </div>
       <div class="header-actions">
-        <button class="btn btn-sm" onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme">🌓 Theme</button>
-        <button class="btn btn-sm" onclick="exportBackup()" aria-label="Export Notes Backup">⬇ Backup</button>
+        <button type="button" class="btn btn-sm" onclick="toggleTheme()" aria-label="Toggle Theme">🌓 Theme</button>
+        <button type="button" class="btn btn-sm" onclick="exportBackup()" aria-label="Download Backup">⬇ Backup</button>
       </div>
     </header>
 
     <nav class="mode-nav" role="tablist" aria-label="Main Sections">
-      <button class="mode-btn" id="tabQA" role="tab" aria-selected="true" onclick="switchMode('qa')">📚 Interview Q&A</button>
-      <button class="mode-btn" id="tabCode" role="tab" aria-selected="false" onclick="switchMode('code')">💻 Java Coding Vault</button>
+      <button type="button" class="mode-btn" id="tabQA" role="tab" aria-selected="true" onclick="switchMode('qa')">📚 Interview Q&amp;A</button>
+      <button type="button" class="mode-btn" id="tabCode" role="tab" aria-selected="false" onclick="switchMode('code')">💻 Java Coding Vault</button>
     </nav>
 
     <main>
       <div class="search-group">
-        <label for="searchInput" class="search-label">Instant Live Search (Type any keyword to filter & auto-expand)</label>
-        <input type="search" id="searchInput" class="search-input" placeholder="Search Waits, Exceptions, ThreadLocal, HashMap, Joins, Route..." oninput="renderAll()" />
+        <label for="searchInput" class="search-label">Instant Live Search (Type any keyword to find &amp; open answers immediately)</label>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search Waits, StaleElement, ThreadLocal, HashMap, Joins, Route..." oninput="renderAll()" />
       </div>
 
       <div class="chip-row" id="subjectRow" role="tablist" aria-label="Subjects"></div>
       <div class="chip-row" id="subTopicRow" role="tablist" aria-label="Sub Topics"></div>
 
       <div class="toolbar">
-        <span class="breadcrumb" id="breadcrumb">Selenium > All</span>
+        <span class="breadcrumb" id="breadcrumb">Selenium &gt; All</span>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-sm" id="addSubBtn" onclick="createSubTopic()">+ Sub-Topic</button>
-          <button class="btn btn-primary btn-sm" onclick="openEditor()">+ Add Question</button>
+          <button type="button" class="btn btn-sm" id="addSubBtn" onclick="createSubTopic()">+ Sub-Topic</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openEditor()">+ Add Question</button>
         </div>
       </div>
 
       <section class="editor-card" id="editorPanel" aria-label="Add or Edit Note Form">
-        <div class="form-field" id="subSelectGroup">
-          <label for="formSubSelect">Select Sub-Topic</label>
+        <div class="form-field">
+          <label for="formSubSelect" id="formSubLabel">Select Sub-Topic</label>
           <select id="formSubSelect"></select>
         </div>
         <div class="form-field">
           <label for="formTitle">Question / Problem Heading *</label>
-          <input type="text" id="formTitle" placeholder="e.g., How to handle StaleElementReferenceException in React?" />
+          <input type="text" id="formTitle" placeholder="Enter question heading..." />
         </div>
         <div class="form-field">
-          <label for="formAnswer">Real-Time Explanation / Logic *</label>
-          <textarea id="formAnswer" rows="4" placeholder="Write clear, practical real-time steps..."></textarea>
+          <label for="formAnswer">Real-Time Explanation (Simple Practical English) *</label>
+          <textarea id="formAnswer" rows="4" placeholder="How we handle this in real projects..."></textarea>
         </div>
         <div class="form-field">
-          <label for="formCode">Code Example (Java / Playwright / SQL)</label>
-          <textarea id="formCode" rows="4" placeholder="Paste clean code snippet here..."></textarea>
+          <label for="formCode">Code Snippet (Optional)</label>
+          <textarea id="formCode" rows="4" placeholder="Paste Java / Playwright / SQL code..."></textarea>
         </div>
         <div style="display:flex; gap:10px;">
-          <button class="btn btn-success" style="flex:1;" onclick="saveEntry()">Save Entry</button>
-          <button class="btn" onclick="closeEditor()">Cancel</button>
+          <button type="button" class="btn btn-success" style="flex:1;" onclick="saveEntry()">Save Entry</button>
+          <button type="button" class="btn" onclick="closeEditor()">Cancel</button>
         </div>
       </section>
 
@@ -178,43 +176,51 @@
   </div>
   <script>
     const TOPIC_TREE = {
-      "Selenium": ["Locators & XPath", "Waits", "Exceptions", "Frames & Windows", "Actions & JSExecutor", "WebTables & Pagination", "Shadow DOM & SVG", "Upload & Download", "Parallel & ThreadLocal"],
-      "Playwright": ["Locators & Auto-Wait", "Assertions & Actions", "Frames & Tabs", "Network Mocking (Route)", "Auth & StorageState", "API & Trace Viewer"],
-      "TypeScript": ["Interfaces & Types", "Async / Await", "Classes & POM", "Generics & Array Methods"],
-      "Core Java": ["OOPs in Framework", "Strings & Immutability", "Collections (List/Set/Map)", "Exception Handling", "Java 8 Streams", "Singleton & Memory"],
-      "TestNG": ["Annotations Hierarchy", "Hard vs Soft Assert", "DataProvider & XML", "Parallel Execution", "Listeners & IRetryAnalyzer"],
-      "Cucumber": ["Gherkin & Features", "Step Definitions", "Scenario Outline & Tables", "Hooks & Tags", "PicoContainer DI", "Parallel & Rerun"],
-      "Hybrid Framework": ["Folder Architecture", "BaseClass & Config", "Page Object Model", "Excel & JSON Utils", "ExtentReports & Logs"],
-      "RestAssured": ["HTTP & Status Codes", "RequestSpecBuilder", "OAuth2 & Auth", "POJO Serialization", "JsonPath & Schema"],
-      "SQL": ["Joins & Subqueries", "Group By & Having", "Window Functions", "Duplicates & JDBC"],
-      "Jenkins & Git": ["Git Branch, Merge & Stash", "Maven pom.xml & CLI", "Jenkins CI/CD Pipeline"]
+      "Selenium": new Array("Locators & XPath", "Waits", "Exceptions", "Frames & Windows", "Actions & JSExecutor", "WebTables & Pagination", "Shadow DOM & SVG", "Upload & Download", "Parallel & ThreadLocal"),
+      "Playwright": new Array("Locators & Auto-Wait", "Assertions & Actions", "Frames & Tabs", "Network Mocking (Route)", "Auth & StorageState", "API & Trace Viewer"),
+      "TypeScript": new Array("Interfaces & Types", "Async / Await", "Classes & POM", "Generics & Array Methods"),
+      "Core Java": new Array("OOPs in Framework", "Strings & Immutability", "Collections (List/Set/Map)", "Exception Handling", "Java 8 Streams", "Singleton & Memory"),
+      "TestNG": new Array("Annotations Hierarchy", "Hard vs Soft Assert", "DataProvider & XML", "Parallel Execution", "Listeners & IRetryAnalyzer"),
+      "Cucumber": new Array("Gherkin & Features", "Step Definitions", "Scenario Outline & Tables", "Hooks & Tags", "PicoContainer DI", "Parallel & Rerun"),
+      "Hybrid Framework": new Array("Folder Architecture", "BaseClass & Config", "Page Object Model", "Excel & JSON Utils", "ExtentReports & Logs"),
+      "RestAssured": new Array("HTTP & Status Codes", "RequestSpecBuilder", "OAuth2 & Auth", "POJO Serialization", "JsonPath & Schema"),
+      "SQL": new Array("Joins & Subqueries", "Group By & Having", "Window Functions", "Duplicates & JDBC"),
+      "Jenkins & Git": new Array("Git Branch, Merge & Stash", "Maven pom.xml & CLI", "Jenkins CI/CD Pipeline")
     };
 
-    const CODING_TOPICS = ["List & Set", "HashMap", "Strings & Loops", "Arrays & Logic", "Java 8 Streams"];
+    const CODING_TOPICS = new Array("List & Set", "HashMap", "Strings & Loops", "Arrays & Logic", "Java 8 Streams");
 
-    const SEED_QA = [
-      { id: "q1", sec: "Selenium", sub: "Waits", q: "Why should Implicit Wait NEVER be mixed with Explicit Wait?", a: "Implicit wait applies to every findElement() inside Explicit Wait's polling cycle. Mixing 10s Implicit + 15s Explicit stretches invisibility checks to 20s+. Always keep Implicit Wait = 0.", code: "driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(0));" },
-      { id: "q2", sec: "Selenium", sub: "Exceptions", q: "StaleElementReferenceException in Dynamic Apps — Root Cause & Fix?", a: "DOM node was destroyed and recreated between locating and acting on it. Store 'By' locators instead of WebElements and wrap in ExpectedConditions.refreshed().", code: "wait.until(ExpectedConditions.refreshed(ExpectedConditions.elementToBeClickable(byLoc))).click();" },
-      { id: "q3", sec: "Selenium", sub: "Parallel & ThreadLocal", q: "Why is ThreadLocal<WebDriver> mandatory for Parallel Execution?", a: "Static WebDriver causes session collision across threads. ThreadLocal isolates WebDriver per thread; always call remove() in @AfterMethod.", code: "private static ThreadLocal<WebDriver> tl = new ThreadLocal<>();\npublic static void unload() { tl.get().quit(); tl.remove(); }" },
-      { id: "q4", sec: "Playwright", sub: "Network Mocking (Route)", q: "How to Mock 500 API Errors using page.route()?", a: "Intercept API requests at context level and return mock status/JSON to test UI error handling without backend changes.", code: "await page.route('**/api/orders', r => r.fulfill({ status: 500, body: '{\"err\":\"Fail\"}' }));" },
-      { id: "q5", sec: "Core Java", sub: "Collections (List/Set/Map)", q: "Internal Working of HashMap & Java 8 Treeify?", a: "Computes key.hashCode() -> bucket index -> equals() resolves collisions. When bucket nodes >= 8 & capacity >= 64, LinkedList converts to Balanced Red-Black Tree.", code: "Map<String, Integer> map = new HashMap<>();" },
-      { id: "q6", sec: "Hybrid Framework", sub: "Folder Architecture", q: "Explain your Hybrid Framework End-to-End Flow?", a: "BaseTest (ThreadLocal Driver + Config) -> Page Objects (By locators + actions) -> @Test (TestNG DataProvider) -> ITestListener (ExtentReports + Base64 failure screenshot) -> Maven/Jenkins CI.", code: "mvn clean test -DsuiteXmlFile=testng.xml -Dbrowser=chrome -Dheadless=true" }
-    ];
+    const SEED_QA = new Array(
+      { id: "s1", sec: "Selenium", sub: "Waits", q: "Why should Implicit Wait NEVER be mixed with Explicit Wait?", a: "In real projects, we keep Implicit Wait at 0. If you mix 10s Implicit with 15s Explicit, when Explicit Wait checks if a loader vanished, Implicit Wait blocks each poll for 10 seconds, stretching a 2s check to 20s+.", code: "driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(0));" },
+      { id: "s2", sec: "Selenium", sub: "Exceptions", q: "How do you fix StaleElementReferenceException in React/Angular apps?", a: "Happens when the DOM refreshes between finding an element and clicking it. Store 'By' locators instead of WebElements and wrap actions inside ExpectedConditions.refreshed().", code: "wait.until(ExpectedConditions.refreshed(ExpectedConditions.elementToBeClickable(By.id(\"saveBtn\")))).click();" },
+      { id: "s3", sec: "Selenium", sub: "Exceptions", q: "Element is visible, still ElementClickInterceptedException occurs. Fix?", a: "A sticky header or spinner overlay is covering the button. Scroll element to viewport center, wait for spinner invisibility, then click.", code: "js.executeScript(\"arguments[0].scrollIntoView({block:'center'});\", btn);\nwait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(\".loader\")));\nbtn.click();" },
+      { id: "s4", sec: "Selenium", sub: "Shadow DOM & SVG", q: "How to automate elements inside Shadow DOM in Selenium 4?", a: "XPath does not work inside Shadow DOM. Find the outer host element, call getShadowRoot(), and locate inner elements via cssSelector.", code: "SearchContext shadow = driver.findElement(By.cssSelector(\"#host\")).getShadowRoot();\nshadow.findElement(By.cssSelector(\"input#email\")).sendKeys(\"vara@qa.com\");" },
+      { id: "s5", sec: "Selenium", sub: "Parallel & ThreadLocal", q: "Why is ThreadLocal<WebDriver> mandatory for parallel runs?", a: "Static WebDriver causes parallel threads to overwrite each other's browser sessions. ThreadLocal isolates WebDriver per thread; always call remove() in @AfterMethod.", code: "private static ThreadLocal<WebDriver> tlDriver = new ThreadLocal<>();\npublic static void quitDriver() { tlDriver.get().quit(); tlDriver.remove(); }" },
+      { id: "p1", sec: "Playwright", sub: "Locators & Auto-Wait", q: "How does Playwright eliminate flaky tests without manual waits?", a: "Playwright runs 5 actionability checks (Attached, Visible, Stable, Receives Events, Enabled) over a single WebSocket connection before every click/fill.", code: "await page.getByRole('button', { name: 'Submit' }).click();" },
+      { id: "p2", sec: "Playwright", sub: "Auth & StorageState", q: "How to skip UI login across 100+ Playwright tests?", a: "Log in once in global setup and save cookies + localStorage into auth.json using storageState, then pass it in playwright.config.ts.", code: "await page.context().storageState({ path: 'auth.json' });" },
+      { id: "p3", sec: "Playwright", sub: "Network Mocking (Route)", q: "How to mock a 500 server error in Playwright using page.route()?", a: "Intercept the API call in browser context and return a fake 500 response to test UI error states without changing backend code.", code: "await page.route('**/api/orders', r => r.fulfill({ status: 500, body: '{\"err\":\"Down\"}' }));" },
+      { id: "ts1", sec: "TypeScript", sub: "Async / Await", q: "What happens if you forget 'await' on a Playwright command?", a: "Playwright commands return Promises. Missing 'await' skips waiting for the action to finish, causing race conditions or false-passing assertions.", code: "await expect(page.getByText('Order Confirmed')).toBeVisible();" },
+      { id: "j1", sec: "Core Java", sub: "Collections (List/Set/Map)", q: "Internal working of HashMap & Java 8 Treeify rule?", a: "Uses key.hashCode() to find bucket index and equals() to resolve collisions. When a bucket reaches 8 nodes and capacity >= 64, LinkedList converts to a Balanced Red-Black Tree.", code: "Map<String, String> env = new HashMap<>();" },
+      { id: "j2", sec: "Core Java", sub: "Exception Handling", q: "How to fix ConcurrentModificationException when cleaning a list?", a: "Thrown if you remove items inside a standard for-each loop. Use Java 8 removeIf() or Iterator.remove().", code: "values.removeIf(v -> v == null || v.trim().isEmpty());" },
+      { id: "hf1", sec: "Hybrid Framework", sub: "Folder Architecture", q: "Explain your Hybrid Framework end-to-end execution flow?", a: "Maven runs testng.xml -> BaseTest launches ThreadLocal browser -> @Test uses Page Objects (By locators) & Excel DataProvider -> ITestListener attaches Base64 failure screenshots to ExtentReports -> Jenkins CI publishes HTML report.", code: "mvn clean test -DsuiteXmlFile=testng.xml -Dbrowser=chrome" },
+      { id: "t1", sec: "TestNG", sub: "Listeners & IRetryAnalyzer", q: "How to rerun failed tests globally without editing @Test annotations?", a: "Implement IRetryAnalyzer for retry logic and attach it dynamically to all tests via IAnnotationTransformer in testng.xml listeners.", code: "public void transform(ITestAnnotation ann, Class c, Constructor con, Method m) { ann.setRetryAnalyzer(RetryAnalyzer.class); }" },
+      { id: "c1", sec: "Cucumber", sub: "PicoContainer DI", q: "How to share WebDriver and test data across Step Definition classes?", a: "Use Cucumber PicoContainer DI: keep WebDriver and a ScenarioContext Map inside TestContext, and inject TestContext via constructor.", code: "public CheckoutSteps(TestContext context) { this.context = context; }" },
+      { id: "r1", sec: "RestAssured", sub: "OAuth2 & Auth", q: "How to chain a dynamic Bearer Token from Login API to Order API?", a: "Extract access_token from /login response via jsonPath().getString() and pass it using .auth().oauth2(token).", code: "String token = given().body(creds).post(\"/login\").jsonPath().getString(\"access_token\");\ngiven().auth().oauth2(token).get(\"/orders\").then().statusCode(200);" },
+      { id: "sql1", sec: "SQL", sub: "Window Functions", q: "How to find the 2nd highest salary when duplicate salaries exist?", a: "Use DENSE_RANK() OVER (ORDER BY salary DESC) because it does not skip rank numbers on ties.", code: "SELECT salary FROM (SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) rnk FROM employees) t WHERE rnk = 2;" },
+      { id: "g1", sec: "Jenkins & Git", sub: "Git Branch, Merge & Stash", q: "How do you switch branches urgently when you have uncommitted changes?", a: "Run 'git stash' to save changes temporarily, switch branches to fix the issue, then return and run 'git stash pop'.", code: "git stash\ngit checkout main\ngit checkout feature-branch && git stash pop" }
+    );
 
-    const SEED_CODE = [
-      { id: "c1", topic: "List & Set", q: "1. Find Duplicate Elements in an Array (Using HashSet)", a: "Simple Logic: HashSet.add() returns false if an element already exists. Checking !seen.add(item) identifies duplicates in O(n) time.", code: "String[] arr = {\"Java\", \"Selenium\", \"Java\", \"Playwright\"};\nSet<String> seen = new HashSet<>();\nfor (String s : arr) {\n  if (!seen.add(s)) System.out.println(\"Duplicate: \" + s);\n}" },
-      { id: "c2", topic: "List & Set", q: "2. Remove Duplicates & Keep Order (Using LinkedHashSet)", a: "Simple Logic: Pass the List into LinkedHashSet—it automatically removes duplicates while preserving insertion order.", code: "List<String> list = Arrays.asList(\"QA\", \"Dev\", \"QA\", \"UAT\");\nSet<String> unique = new LinkedHashSet<>(list);\nSystem.out.println(unique); // [QA, Dev, UAT]" },
-      { id: "c3", topic: "HashMap", q: "3. Count Character Frequency in a String (HashMap)", a: "Simple Logic: Loop through characters and use map.getOrDefault(c, 0) + 1 to count occurrences.", code: "String s = \"automation\";\nMap<Character, Integer> map = new LinkedHashMap<>();\nfor (char c : s.toCharArray()) {\n  map.put(c, map.getOrDefault(c, 0) + 1);\n}\nSystem.out.println(map);" },
-      { id: "c4", topic: "HashMap", q: "4. First Non-Repeating Character in String (LinkedHashMap)", a: "Simple Logic: LinkedHashMap keeps character order. Count all chars first, then print the first key whose count == 1.", code: "String s = \"swiss\";\nMap<Character, Integer> map = new LinkedHashMap<>();\nfor (char c : s.toCharArray()) map.put(c, map.getOrDefault(c, 0) + 1);\nfor (char c : map.keySet()) {\n  if (map.get(c) == 1) { System.out.println(c); break; }\n}" },
-      { id: "c5", topic: "Strings & Loops", q: "5. Reverse String & Check Palindrome (Simple Loop)", a: "Simple Logic: Iterate from last character (length - 1) down to 0, append to 'rev', and compare with original string.", code: "String s = \"madam\", rev = \"\";\nfor (int i = s.length() - 1; i >= 0; i--) rev += s.charAt(i);\nSystem.out.println(s.equals(rev) ? \"Palindrome\" : \"Not\");" },
-      { id: "c6", topic: "Arrays & Logic", q: "6. Second Largest Number in Array (TreeSet + List)", a: "Simple Logic: Add array elements to TreeSet (sorts ascending & removes duplicates), convert to ArrayList, and get index size() - 2.", code: "int[] nums = {12, 35, 1, 10, 34, 35};\nTreeSet<Integer> set = new TreeSet<>();\nfor (int n : nums) set.add(n);\nList<Integer> list = new ArrayList<>(set);\nSystem.out.println(\"2nd Max: \" + list.get(list.size() - 2));" }
-    ];
+    const SEED_CODE = new Array(
+      { id: "c1", topic: "List & Set", q: "1. Find Duplicate Elements in an Array (Using HashSet)", a: "Simple Logic: HashSet.add() returns false if the item already exists. Checking !seen.add(item) catches every duplicate cleanly.", code: "String[] tools = {\"Java\", \"Selenium\", \"Java\", \"Playwright\"};\nSet<String> seen = new HashSet<>();\nfor (String t : tools) {\n  if (!seen.add(t)) System.out.println(\"Duplicate: \" + t);\n}" },
+      { id: "c2", topic: "List & Set", q: "2. Remove Duplicates & Keep Original Order (Using LinkedHashSet)", a: "Simple Logic: Pass the List into a LinkedHashSet—it removes duplicates automatically while keeping insertion order.", code: "List<String> list = Arrays.asList(\"QA\", \"Dev\", \"QA\", \"UAT\");\nSet<String> unique = new LinkedHashSet<>(list);\nSystem.out.println(unique);" },
+      { id: "c3", topic: "HashMap", q: "3. Count Character Frequency in a String (HashMap)", a: "Simple Logic: Loop each character and use map.getOrDefault(c, 0) + 1 to count occurrences.", code: "String s = \"automation\";\nMap<Character, Integer> map = new LinkedHashMap<>();\nfor (char c : s.toCharArray()) {\n  map.put(c, map.getOrDefault(c, 0) + 1);\n}\nSystem.out.println(map);" },      { id: "c4", topic: "HashMap", q: "4. First Non-Repeating Character in a String (LinkedHashMap)", a: "Simple Logic: LinkedHashMap keeps letter order. Count all letters first, then print the first key with count == 1.", code: "String s = \"swiss\";\nMap<Character, Integer> map = new LinkedHashMap<>();\nfor (char c : s.toCharArray()) map.put(c, map.getOrDefault(c, 0) + 1);\nfor (char c : map.keySet()) {\n  if (map.get(c) == 1) { System.out.println(\"First Unique: \" + c); break; }\n}" },
+      { id: "c5", topic: "Strings & Loops", q: "5. Reverse a String & Check Palindrome (Simple For Loop)", a: "Simple Logic: Loop backwards from length - 1 down to 0, append each char to 'rev', and compare with original string.", code: "String s = \"madam\", rev = \"\";\nfor (int i = s.length() - 1; i >= 0; i--) rev += s.charAt(i);\nSystem.out.println(s.equals(rev) ? \"Palindrome\" : \"Not Palindrome\");" },
+      { id: "c6", topic: "Arrays & Logic", q: "6. Find Second Largest Number in Array (TreeSet + List)", a: "Simple Logic: Add numbers into TreeSet (sorts ascending & removes duplicates), convert to ArrayList, and pick index size() - 2.", code: "int[] nums = {12, 35, 1, 10, 34, 35};\nTreeSet<Integer> set = new TreeSet<>();\nfor (int n : nums) set.add(n);\nList<Integer> list = new ArrayList<>(set);\nSystem.out.println(\"2nd Largest: \" + list.get(list.size() - 2));" },
+      { id: "c7", topic: "Java 8 Streams", q: "7. Filter Even Numbers & Sort Unique List (Java 8 Streams)", a: "Simple Logic: Use .distinct() to remove duplicates, .filter() for condition, and .sorted() in one clean stream.", code: "List<Integer> nums = Arrays.asList(10, 15, 22, 10, 33, 40);\nList<Integer> even = nums.stream().distinct().filter(n -> n % 2 == 0).sorted().collect(Collectors.toList());\nSystem.out.println(even);" }
+    );
 
-    let appState = JSON.parse(localStorage.getItem("varaEnterpriseHub") || "null") || {
-      qa: SEED_QA,
-      code: SEED_CODE,
-      extraSubs: {}
-    };
+    let stored = JSON.parse(localStorage.getItem("varaHubCleanV4") || "null");
+    let appState = stored || { qa: SEED_QA.slice(), code: SEED_CODE.slice(), extraSubs: {} };
 
     let mode = "qa";
     let activeSubject = "Selenium";
@@ -223,7 +229,7 @@
     let editingId = null;
 
     function persist() {
-      localStorage.setItem("varaEnterpriseHub", JSON.stringify(appState));
+      localStorage.setItem("varaHubCleanV4", JSON.stringify(appState));
     }
 
     function toggleTheme() {
@@ -233,8 +239,8 @@
 
     function switchMode(newMode) {
       mode = newMode;
-      document.getElementById("tabQA").setAttribute("aria-selected", mode === "qa");
-      document.getElementById("tabCode").setAttribute("aria-selected", mode === "code");
+      document.getElementById("tabQA").setAttribute("aria-selected", String(mode === "qa"));
+      document.getElementById("tabCode").setAttribute("aria-selected", String(mode === "code"));
       document.getElementById("subTopicRow").style.display = mode === "qa" ? "flex" : "none";
       document.getElementById("addSubBtn").style.display = mode === "qa" ? "inline-block" : "none";
       closeEditor();
@@ -242,7 +248,9 @@
     }
 
     function getSubs(sec) {
-      return [...(TOPIC_TREE[sec] || []), ...(appState.extraSubs[sec] || [])];
+      const base = TOPIC_TREE[sec] || new Array();
+      const extra = (appState.extraSubs && appState.extraSubs[sec]) || new Array();
+      return base.concat(extra);
     }
 
     function renderAll() {
@@ -254,13 +262,14 @@
     function renderSubjects() {
       const row = document.getElementById("subjectRow");
       row.innerHTML = "";
-      const list = mode === "qa" ? Object.keys(TOPIC_TREE) : ["All", ...CODING_TOPICS];
+      const list = mode === "qa" ? Object.keys(TOPIC_TREE) : new Array("All").concat(CODING_TOPICS);
       list.forEach(item => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "chip";
         btn.setAttribute("role", "tab");
         const isSel = mode === "qa" ? (item === activeSubject) : (item === activeCodeTopic);
-        btn.setAttribute("aria-selected", isSel);
+        btn.setAttribute("aria-selected", String(isSel));
         btn.textContent = item;
         btn.onclick = () => {
           if (mode === "qa") { activeSubject = item; activeSub = "All"; }
@@ -275,11 +284,12 @@
     function renderSubTopics() {
       const row = document.getElementById("subTopicRow");
       row.innerHTML = "";
-      ["All", ...getSubs(activeSubject)].forEach(sub => {
+      new Array("All").concat(getSubs(activeSubject)).forEach(sub => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "sub-chip";
         btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-selected", sub === activeSub);
+        btn.setAttribute("aria-selected", String(sub === activeSub));
         btn.textContent = sub;
         btn.onclick = () => { activeSub = sub; renderSubTopics(); renderCards(); };
         row.appendChild(btn);
@@ -287,10 +297,11 @@
     }
 
     function createSubTopic() {
-      const name = prompt("New Sub-Topic under " + activeSubject + ":");
+      const name = prompt("Enter new Sub-Topic name under " + activeSubject + ":");
       if (!name || !name.trim()) return;
       const clean = name.trim();
-      if (!appState.extraSubs[activeSubject]) appState.extraSubs[activeSubject] = [];
+      if (!appState.extraSubs) appState.extraSubs = {};
+      if (!appState.extraSubs[activeSubject]) appState.extraSubs[activeSubject] = new Array();
       if (!getSubs(activeSubject).includes(clean)) {
         appState.extraSubs[activeSubject].push(clean);
         persist();
@@ -302,12 +313,211 @@
     function openEditor(id = null) {
       editingId = id;
       const sel = document.getElementById("formSubSelect");
-      const lbl = document.querySelector("label[for='formSubSelect']");
+      const lbl = document.getElementById("formSubLabel");
       sel.innerHTML = "";
 
       if (mode === "qa") {
         lbl.textContent = "Select Sub-Topic under " + activeSubject;
         getSubs(activeSubject).forEach(s => {
+          const opt = document.createElement("option");
+          opt.value = s; opt.textContent = s;
+          if (s === activeSub) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      } else {
+        lbl.textContent = "Select Coding Topic";
+        CODING_TOPICS.forEach(t => {
+          const opt = document.createElement("option");
+          opt.value = t; opt.textContent = t;
+          if (t === activeCodeTopic) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+
+      if (id) {
+        const item = (mode === "qa" ? appState.qa : appState.code).find(x => x.id === id);
+        if (item) {
+          sel.value = mode === "qa" ? item.sub : item.topic;
+          document.getElementById("formTitle").value = item.q;
+          document.getElementById("formAnswer").value = item.a;
+          document.getElementById("formCode").value = item.code || "";
+        }
+      } else {
+        document.getElementById("formTitle").value = "";
+        document.getElementById("formAnswer").value = "";
+        document.getElementById("formCode").value = "";
+      }
+
+      document.getElementById("editorPanel").classList.add("open");
+      document.getElementById("formTitle").focus();
+    }
+
+    function closeEditor() {
+      editingId = null;
+      document.getElementById("editorPanel").classList.remove("open");
+    }
+
+    function saveEntry() {
+      const chosenSub = document.getElementById("formSubSelect").value;
+      const q = document.getElementById("formTitle").value.trim();
+      const a = document.getElementById("formAnswer").value.trim();
+      const code = document.getElementById("formCode").value.trim();
+      if (!q || !a) return alert("Please enter both Question Heading and Real-Time Explanation.");
+
+      if (mode === "qa") {
+        if (editingId) {
+          const idx = appState.qa.findIndex(x => x.id === editingId);
+          if (idx > -1) appState.qa[idx] = { id: editingId, sec: activeSubject, sub: chosenSub, q, a, code };
+        } else {
+          appState.qa.unshift({ id: "u_" + Date.now(), sec: activeSubject, sub: chosenSub, q, a, code });
+        }
+        activeSub = chosenSub;
+      } else {
+        if (editingId) {
+          const idx = appState.code.findIndex(x => x.id === editingId);
+          if (idx > -1) appState.code[idx] = { id: editingId, topic: chosenSub, q, a, code };
+        } else {
+          appState.code.unshift({ id: "c_" + Date.now(), topic: chosenSub, q, a, code });
+        }
+        activeCodeTopic = chosenSub;
+      }
+
+      persist();
+      closeEditor();
+      renderAll();
+    }
+
+    function deleteEntry(id) {
+      if (!confirm("Delete this entry?")) return;
+      if (mode === "qa") appState.qa = appState.qa.filter(x => x.id !== id);
+      else appState.code = appState.code.filter(x => x.id !== id);
+      persist();
+      renderCards();
+    }
+
+    function renderCards() {
+      const area = document.getElementById("contentArea");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      area.innerHTML = "";
+
+      document.getElementById("breadcrumb").textContent = query
+        ? "Search Results"
+        : (mode === "qa" ? activeSubject + " > " + activeSub : "Java Coding > " + activeCodeTopic);
+
+      const sourceList = mode === "qa" ? appState.qa : appState.code;
+      let count = 0;
+
+      sourceList.forEach(item => {
+        if (!query) {
+          if (mode === "qa") {
+            if (item.sec !== activeSubject) return;
+            if (activeSub !== "All" && item.sub !== activeSub) return;
+          } else {
+            if (activeCodeTopic !== "All" && item.topic !== activeCodeTopic) return;
+          }
+        } else {
+          const blob = (item.q + item.a + (item.sec || "") + (item.sub || "") + (item.topic || "") + (item.code || "")).toLowerCase();
+          if (!blob.includes(query)) return;
+        }
+
+        count++;
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const header = document.createElement("div");
+        header.className = "card-header";
+
+        const left = document.createElement("div");
+        left.style.flex = "1";
+        const tag = document.createElement("span");
+        tag.className = "meta-tag";
+        tag.textContent = mode === "qa" ? (item.sec + " • " + item.sub) : ("Topic: " + item.topic);
+        left.appendChild(tag);
+
+        const body = document.createElement("div");        body.className = "card-body" + (query.length >= 2 ? " open" : "");
+        body.id = "body_" + item.id;
+        body.textContent = item.a;
+        if (item.code) {
+          const pre = document.createElement("pre");
+          pre.textContent = item.code;
+          body.appendChild(pre);
+        }
+
+        if (mode === "qa") {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-trigger";
+          btn.setAttribute("aria-expanded", query.length >= 2 ? "true" : "false");
+          btn.setAttribute("aria-controls", body.id);
+          btn.textContent = item.q;
+          btn.onclick = () => {
+            const isOpen = body.classList.toggle("open");
+            btn.setAttribute("aria-expanded", String(isOpen));
+          };
+          left.appendChild(btn);
+        } else {
+          const titleDiv = document.createElement("div");
+          titleDiv.className = "q-trigger";
+          titleDiv.textContent = item.q;
+          left.appendChild(titleDiv);
+
+          const chkLabel = document.createElement("label");
+          chkLabel.className = "code-check-label";
+          const chk = document.createElement("input");
+          chk.type = "checkbox";
+          chk.checked = query.length >= 2;
+          chk.setAttribute("aria-controls", body.id);
+          chk.onchange = () => { body.classList.toggle("open", chk.checked); };
+          chkLabel.appendChild(chk);
+          chkLabel.appendChild(document.createTextNode("Show Java Code & Explanation"));
+          left.appendChild(chkLabel);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "header-actions";
+        const edBtn = document.createElement("button");
+        edBtn.type = "button";
+        edBtn.className = "btn btn-sm";
+        edBtn.textContent = "Edit";
+        edBtn.onclick = () => {
+          if (mode === "qa") activeSubject = item.sec;
+          renderAll();
+          openEditor(item.id);
+        };
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-danger";
+        delBtn.textContent = "Del";
+        delBtn.onclick = () => deleteEntry(item.id);
+
+        actions.appendChild(edBtn);
+        actions.appendChild(delBtn);
+
+        header.appendChild(left);
+        header.appendChild(actions);
+        card.appendChild(header);
+        card.appendChild(body);
+        area.appendChild(card);
+      });
+
+      if (count === 0) {
+        area.innerHTML = '<div class="empty-msg">No entries here yet. Tap <b>+ Add Question</b> above to add your own real-time notes!</div>';
+      }
+    }
+
+    function exportBackup() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+      const a = document.createElement("a");
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", "vara_sdet_backup.json");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    renderAll();
   </script>
 </body>
 </html>
+
+
