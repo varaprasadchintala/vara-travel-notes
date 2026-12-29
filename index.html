@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VARA SDET" />
+  <title>VARA SDET Enterprise Hub — Real-Time Q&A & Java Coding</title>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --surface: #131c31; --surface-2: #1e293b; --border: #334155;
+      --text: #f8fafc; --text-muted: #cbd5e1; --primary: #38bdf8; --primary-text: #04101d;
+      --accent: #fbbf24; --success: #10b981; --danger: #f43f5e; --code-bg: #050811;
+    }
+    :root[data-theme="light"] {
+      --bg: #f1f5f9; --surface: #ffffff; --surface-2: #e2e8f0; --border: #cbd5e1;
+      --text: #0f172a; --text-muted: #334155; --primary: #0284c7; --primary-text: #ffffff;
+      --accent: #b45309; --success: #047857; --danger: #be123c; --code-bg: #0f172a;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 50px; }
+    *:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 14px; }
+    header {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 14px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .brand h1 { margin: 0; font-size: 19px; font-weight: 800; color: var(--primary); }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+
+    button, select, input, textarea { font-size: 14px; border-radius: 10px; }
+    .btn {
+      min-height: 44px; padding: 8px 14px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-weight: 700; cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+    .btn-success { background: var(--success); color: #ffffff; border-color: var(--success); }
+    .btn-danger { background: transparent; color: var(--danger); border-color: var(--danger); min-height: 36px; padding: 4px 10px; font-size: 12px; }
+    .btn-sm { min-height: 36px; padding: 4px 10px; font-size: 12px; }
+
+    .mode-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .mode-btn {
+      min-height: 48px; background: var(--surface); border: 2px solid var(--border);
+      color: var(--text-muted); font-weight: 800; font-size: 15px; cursor: pointer;
+    }
+    .mode-btn[aria-selected="true"] {
+      border-color: var(--primary); color: var(--primary); background: var(--surface-2);
+    }
+
+    .search-group { margin-bottom: 14px; }
+    .search-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .search-input {
+      width: 100%; min-height: 46px; padding: 10px 14px; background: var(--surface);
+      border: 2px solid var(--border); color: var(--text); font-size: 15px;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .chip-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+    .chip {
+      min-height: 40px; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .chip[aria-selected="true"] { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+    .sub-chip {
+      min-height: 36px; padding: 5px 12px; border-radius: 16px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text-muted); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer;
+    }
+    .sub-chip[aria-selected="true"] { border-color: var(--accent); color: var(--accent); font-weight: 800; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin: 12px 0; padding: 10px 12px; background: var(--surface);
+      border-radius: 12px; border: 1px solid var(--border);
+    }
+    .breadcrumb { font-size: 13px; font-weight: 700; color: var(--accent); }
+
+    .editor-card {
+      display: none; background: var(--surface); border: 2px solid var(--primary);
+      border-radius: 14px; padding: 16px; margin-bottom: 16px;
+    }
+    .editor-card.open { display: block; }
+    .form-field { margin-bottom: 10px; }
+    .form-field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-muted); }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%; padding: 10px; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 12px; padding: 14px; margin-bottom: 12px;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .q-trigger {
+      background: none; border: none; color: var(--text); text-align: left; padding: 0;
+      font-size: 15px; font-weight: 700; cursor: pointer; flex: 1; line-height: 1.4;
+    }
+    .meta-tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .card-body { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-muted); white-space: pre-line; }
+    .card-body.open { display: block; }
+    pre {
+      background: var(--code-bg); color: #38bdf8; padding: 12px; border-radius: 10px;
+      overflow-x: auto; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; margin-top: 10px; white-space: pre;
+    }
+
+    .code-check-label {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      cursor: pointer; font-size: 13px; font-weight: 700; color: var(--text); margin-top: 10px;
+    }
+    .code-check-label input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--success); cursor: pointer; }
+    .empty-msg { text-align: center; padding: 28px 14px; border: 1px dashed var(--border); border-radius: 12px; color: var(--text-muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>VARA SDET ENTERPRISE HUB</h1>
+        <p>Real-Time Scenario Notebook & Java Coding Vault • Varaprasad Chintala</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm" onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme">🌓 Theme</button>
+        <button class="btn btn-sm" onclick="exportBackup()" aria-label="Export Notes Backup">⬇ Backup</button>
+      </div>
+    </header>
+
+    <nav class="mode-nav" role="tablist" aria-label="Main Sections">
+      <button class="mode-btn" id="tabQA" role="tab" aria-selected="true" onclick="switchMode('qa')">📚 Interview Q&A</button>
+      <button class="mode-btn" id="tabCode" role="tab" aria-selected="false" onclick="switchMode('code')">💻 Java Coding Vault</button>
+    </nav>
+
+    <main>
+      <div class="search-group">
+        <label for="searchInput" class="search-label">Instant Live Search (Type any keyword to filter & auto-expand)</label>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search Waits, Exceptions, ThreadLocal, HashMap, Joins, Route..." oninput="renderAll()" />
+      </div>
+
+      <div class="chip-row" id="subjectRow" role="tablist" aria-label="Subjects"></div>
+      <div class="chip-row" id="subTopicRow" role="tablist" aria-label="Sub Topics"></div>
+
+      <div class="toolbar">
+        <span class="breadcrumb" id="breadcrumb">Selenium > All</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm" id="addSubBtn" onclick="createSubTopic()">+ Sub-Topic</button>
+          <button class="btn btn-primary btn-sm" onclick="openEditor()">+ Add Question</button>
+        </div>
+      </div>
+
+      <section class="editor-card" id="editorPanel" aria-label="Add or Edit Note Form">
+        <div class="form-field" id="subSelectGroup">
+          <label for="formSubSelect">Select Sub-Topic</label>
+          <select id="formSubSelect"></select>
+        </div>
+        <div class="form-field">
+          <label for="formTitle">Question / Problem Heading *</label>
+          <input type="text" id="formTitle" placeholder="e.g., How to handle StaleElementReferenceException in React?" />
+        </div>
+        <div class="form-field">
+          <label for="formAnswer">Real-Time Explanation / Logic *</label>
+          <textarea id="formAnswer" rows="4" placeholder="Write clear, practical real-time steps..."></textarea>
+        </div>
+        <div class="form-field">
+          <label for="formCode">Code Example (Java / Playwright / SQL)</label>
+          <textarea id="formCode" rows="4" placeholder="Paste clean code snippet here..."></textarea>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-success" style="flex:1;" onclick="saveEntry()">Save Entry</button>
+          <button class="btn" onclick="closeEditor()">Cancel</button>
+        </div>
+      </section>
+
+      <section id="contentArea" aria-live="polite"></section>
+    </main>
+  </div>
+  <script>
+    const TOPIC_TREE = {
+      "Selenium": ["Locators & XPath", "Waits", "Exceptions", "Frames & Windows", "Actions & JSExecutor", "WebTables & Pagination", "Shadow DOM & SVG", "Upload & Download", "Parallel & ThreadLocal"],
+      "Playwright": ["Locators & Auto-Wait", "Assertions & Actions", "Frames & Tabs", "Network Mocking (Route)", "Auth & StorageState", "API & Trace Viewer"],
+      "TypeScript": ["Interfaces & Types", "Async / Await", "Classes & POM", "Generics & Array Methods"],
+      "Core Java": ["OOPs in Framework", "Strings & Immutability", "Collections (List/Set/Map)", "Exception Handling", "Java 8 Streams", "Singleton & Memory"],
+      "TestNG": ["Annotations Hierarchy", "Hard vs Soft Assert", "DataProvider & XML", "Parallel Execution", "Listeners & IRetryAnalyzer"],
+      "Cucumber": ["Gherkin & Features", "Step Definitions", "Scenario Outline & Tables", "Hooks & Tags", "PicoContainer DI", "Parallel & Rerun"],
+      "Hybrid Framework": ["Folder Architecture", "BaseClass & Config", "Page Object Model", "Excel & JSON Utils", "ExtentReports & Logs"],
+      "RestAssured": ["HTTP & Status Codes", "RequestSpecBuilder", "OAuth2 & Auth", "POJO Serialization", "JsonPath & Schema"],
+      "SQL": ["Joins & Subqueries", "Group By & Having", "Window Functions", "Duplicates & JDBC"],
+      "Jenkins & Git": ["Git Branch, Merge & Stash", "Maven pom.xml & CLI", "Jenkins CI/CD Pipeline"]
+    };
+
+    const CODING_TOPICS = ["List & Set", "HashMap", "Strings & Loops", "Arrays & Logic", "Java 8 Streams"];
+
+    const SEED_QA = [
+      { id: "q1", sec: "Selenium", sub: "Waits", q: "Why should Implicit Wait NEVER be mixed with Explicit Wait?", a: "Implicit wait applies to every findElement() inside Explicit Wait's polling cycle. Mixing 10s Implicit + 15s Explicit stretches invisibility checks to 20s+. Always keep Implicit Wait = 0.", code: "driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(0));" },
+      { id: "q2", sec: "Selenium", sub: "Exceptions", q: "StaleElementReferenceException in Dynamic Apps — Root Cause & Fix?", a: "DOM node was destroyed and recreated between locating and acting on it. Store 'By' locators instead of WebElements and wrap in ExpectedConditions.refreshed().", code: "wait.until(ExpectedConditions.refreshed(ExpectedConditions.elementToBeClickable(byLoc))).click();" },
+      { id: "q3", sec: "Selenium", sub: "Parallel & ThreadLocal", q: "Why is ThreadLocal<WebDriver> mandatory for Parallel Execution?", a: "Static WebDriver causes session collision across threads. ThreadLocal isolates WebDriver per thread; always call remove() in @AfterMethod.", code: "private static ThreadLocal<WebDriver> tl = new ThreadLocal<>();\npublic static void unload() { tl.get().quit(); tl.remove(); }" },
+      { id: "q4", sec: "Playwright", sub: "Network Mocking (Route)", q: "How to Mock 500 API Errors using page.route()?", a: "Intercept API requests at context level and return mock status/JSON to test UI error handling without backend changes.", code: "await page.route('**/api/orders', r => r.fulfill({ status: 500, body: '{\"err\":\"Fail\"}' }));" },
+      { id: "q5", sec: "Core Java", sub: "Collections (List/Set/Map)", q: "Internal Working of HashMap & Java 8 Treeify?", a: "Computes key.hashCode() -> bucket index -> equals() resolves collisions. When bucket nodes >= 8 & capacity >= 64, LinkedList converts to Balanced Red-Black Tree.", code: "Map<String, Integer> map = new HashMap<>();" },
+      { id: "q6", sec: "Hybrid Framework", sub: "Folder Architecture", q: "Explain your Hybrid Framework End-to-End Flow?", a: "BaseTest (ThreadLocal Driver + Config) -> Page Objects (By locators + actions) -> @Test (TestNG DataProvider) -> ITestListener (ExtentReports + Base64 failure screenshot) -> Maven/Jenkins CI.", code: "mvn clean test -DsuiteXmlFile=testng.xml -Dbrowser=chrome -Dheadless=true" }
+    ];
+
+    const SEED_CODE = [
+      { id: "c1", topic: "List & Set", q: "1. Find Duplicate Elements in an Array (Using HashSet)", a: "Simple Logic: HashSet.add() returns false if an element already exists. Checking !seen.add(item) identifies duplicates in O(n) time.", code: "String[] arr = {\"Java\", \"Selenium\", \"Java\", \"Playwright\"};\nSet<String> seen = new HashSet<>();\nfor (String s : arr) {\n  if (!seen.add(s)) System.out.println(\"Duplicate: \" + s);\n}" },
+      { id: "c2", topic: "List & Set", q: "2. Remove Duplicates & Keep Order (Using LinkedHashSet)", a: "Simple Logic: Pass the List into LinkedHashSet—it automatically removes duplicates while preserving insertion order.", code: "List<String> list = Arrays.asList(\"QA\", \"Dev\", \"QA\", \"UAT\");\nSet<String> unique = new LinkedHashSet<>(list);\nSystem.out.println(unique); // [QA, Dev, UAT]" },
+      { id: "c3", topic: "HashMap", q: "3. Count Character Frequency in a String (HashMap)", a: "Simple Logic: Loop through characters and use map.getOrDefault(c, 0) + 1 to count occurrences.", code: "String s = \"automation\";\nMap<Character, Integer> map = new LinkedHashMap<>();\nfor (char c : s.toCharArray()) {\n  map.put(c, map.getOrDefault(c, 0) + 1);\n}\nSystem.out.println(map);" },
+      { id: "c4", topic: "HashMap", q: "4. First Non-Repeating Character in String (LinkedHashMap)", a: "Simple Logic: LinkedHashMap keeps character order. Count all chars first, then print the first key whose count == 1.", code: "String s = \"swiss\";\nMap<Character, Integer> map = new LinkedHashMap<>();\nfor (char c : s.toCharArray()) map.put(c, map.getOrDefault(c, 0) + 1);\nfor (char c : map.keySet()) {\n  if (map.get(c) == 1) { System.out.println(c); break; }\n}" },
+      { id: "c5", topic: "Strings & Loops", q: "5. Reverse String & Check Palindrome (Simple Loop)", a: "Simple Logic: Iterate from last character (length - 1) down to 0, append to 'rev', and compare with original string.", code: "String s = \"madam\", rev = \"\";\nfor (int i = s.length() - 1; i >= 0; i--) rev += s.charAt(i);\nSystem.out.println(s.equals(rev) ? \"Palindrome\" : \"Not\");" },
+      { id: "c6", topic: "Arrays & Logic", q: "6. Second Largest Number in Array (TreeSet + List)", a: "Simple Logic: Add array elements to TreeSet (sorts ascending & removes duplicates), convert to ArrayList, and get index size() - 2.", code: "int[] nums = {12, 35, 1, 10, 34, 35};\nTreeSet<Integer> set = new TreeSet<>();\nfor (int n : nums) set.add(n);\nList<Integer> list = new ArrayList<>(set);\nSystem.out.println(\"2nd Max: \" + list.get(list.size() - 2));" }
+    ];
+
+    let appState = JSON.parse(localStorage.getItem("varaEnterpriseHub") || "null") || {
+      qa: SEED_QA,
+      code: SEED_CODE,
+      extraSubs: {}
+    };
+
+    let mode = "qa";
+    let activeSubject = "Selenium";
+    let activeSub = "All";
+    let activeCodeTopic = "All";
+    let editingId = null;
+
+    function persist() {
+      localStorage.setItem("varaEnterpriseHub", JSON.stringify(appState));
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.setAttribute("data-theme", root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    }
+
+    function switchMode(newMode) {
+      mode = newMode;
+      document.getElementById("tabQA").setAttribute("aria-selected", mode === "qa");
+      document.getElementById("tabCode").setAttribute("aria-selected", mode === "code");
+      document.getElementById("subTopicRow").style.display = mode === "qa" ? "flex" : "none";
+      document.getElementById("addSubBtn").style.display = mode === "qa" ? "inline-block" : "none";
+      closeEditor();
+      renderAll();
+    }
+
+    function getSubs(sec) {
+      return [...(TOPIC_TREE[sec] || []), ...(appState.extraSubs[sec] || [])];
+    }
+
+    function renderAll() {
+      renderSubjects();
+      if (mode === "qa") renderSubTopics();
+      renderCards();
+    }
+
+    function renderSubjects() {
+      const row = document.getElementById("subjectRow");
+      row.innerHTML = "";
+      const list = mode === "qa" ? Object.keys(TOPIC_TREE) : ["All", ...CODING_TOPICS];
+      list.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "chip";
+        btn.setAttribute("role", "tab");
+        const isSel = mode === "qa" ? (item === activeSubject) : (item === activeCodeTopic);
+        btn.setAttribute("aria-selected", isSel);
+        btn.textContent = item;
+        btn.onclick = () => {
+          if (mode === "qa") { activeSubject = item; activeSub = "All"; }
+          else { activeCodeTopic = item; }
+          closeEditor();
+          renderAll();
+        };
+        row.appendChild(btn);
+      });
+    }
+
+    function renderSubTopics() {
+      const row = document.getElementById("subTopicRow");
+      row.innerHTML = "";
+      ["All", ...getSubs(activeSubject)].forEach(sub => {
+        const btn = document.createElement("button");
+        btn.className = "sub-chip";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", sub === activeSub);
+        btn.textContent = sub;
+        btn.onclick = () => { activeSub = sub; renderSubTopics(); renderCards(); };
+        row.appendChild(btn);
+      });
+    }
+
+    function createSubTopic() {
+      const name = prompt("New Sub-Topic under " + activeSubject + ":");
+      if (!name || !name.trim()) return;
+      const clean = name.trim();
+      if (!appState.extraSubs[activeSubject]) appState.extraSubs[activeSubject] = [];
+      if (!getSubs(activeSubject).includes(clean)) {
+        appState.extraSubs[activeSubject].push(clean);
+        persist();
+      }
+      activeSub = clean;
+      renderAll();
+    }
+
+    function openEditor(id = null) {
+      editingId = id;
+      const sel = document.getElementById("formSubSelect");
+      const lbl = document.querySelector("label[for='formSubSelect']");
+      sel.innerHTML = "";
+
+      if (mode === "qa") {
+        lbl.textContent = "Select Sub-Topic under " + activeSubject;
+        getSubs(activeSubject).forEach(s => {
+  </script>
+</body>
+</html>
